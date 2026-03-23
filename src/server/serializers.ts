@@ -1,27 +1,22 @@
-import type {
-  ProductModelShape,
-  SerializedProduct,
-  SerializedStore,
-  StoreModelShape,
-} from "@/src/server/types";
+import type { SchoolClassModelShape, SchoolModelShape, SerializedSchool, SerializedSchoolClass } from "@/src/server/types";
 
-export function serializeStore(store: StoreModelShape): SerializedStore {
+export function serializeSchool(school: SchoolModelShape): SerializedSchool {
   return {
-    id: store.id,
-    name: store.name,
-    address: store.address,
-    productsCount: store.products.length,
+    id: school.id,
+    name: school.name,
+    address: school.address,
+    classesCount: school.classes.length,
   };
 }
 
-export function serializeProduct(
-  product: ProductModelShape
-): SerializedProduct {
+export function serializeSchoolClass(
+  schoolClass: SchoolClassModelShape
+): SerializedSchoolClass {
   return {
-    id: product.id,
-    name: product.name,
-    category: product.category,
-    price: product.price,
-    storeId: product.storeId,
+    id: schoolClass.id,
+    name: schoolClass.name,
+    shift: schoolClass.shift,
+    schoolYear: schoolClass.schoolYear,
+    schoolId: schoolClass.schoolId,
   };
 }

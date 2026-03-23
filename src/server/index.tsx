@@ -6,8 +6,8 @@ import {
   type Server,
 } from "miragejs";
 
-import { registerProductRoutes } from "@/src/server/routes/products";
-import { registerStoreRoutes } from "@/src/server/routes/stores";
+import { registerClassRoutes } from "@/src/server/routes/classes";
+import { registerSchoolRoutes } from "@/src/server/routes/schools";
 import { seedServer } from "@/src/server/seeds";
 
 let serverInstance: Server | undefined;
@@ -18,11 +18,11 @@ export function makeServer({ environment = "development" } = {}) {
     timing: 300,
 
     models: {
-      store: Model.extend({
-        products: hasMany(),
+      school: Model.extend({
+        classes: hasMany(),
       }),
-      product: Model.extend({
-        store: belongsTo(),
+      class: Model.extend({
+        school: belongsTo(),
       }),
     },
 
@@ -33,8 +33,8 @@ export function makeServer({ environment = "development" } = {}) {
     routes() {
       this.namespace = "api";
 
-      registerStoreRoutes(this);
-      registerProductRoutes(this);
+      registerSchoolRoutes(this);
+      registerClassRoutes(this);
 
       this.get("/health", () => ({ status: "ok" }));
       this.passthrough((request) => !request.url.includes("/api/"));

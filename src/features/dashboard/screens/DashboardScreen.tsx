@@ -7,38 +7,37 @@ import { Heading } from "@/src/components/ui/heading";
 import { HStack } from "@/src/components/ui/hstack";
 import { Text } from "@/src/components/ui/text";
 import { VStack } from "@/src/components/ui/vstack";
-import { useProductsQuery } from "@/src/features/products/queries/queries";
-import { useStoresQuery } from "@/src/features/stores/queries/queries";
+import { useClassesQuery } from "@/src/features/classes/queries/queries";
+import { useSchoolsQuery } from "@/src/features/schools/queries/queries";
 import { EmptyState } from "@/src/shared/components/EmptyState";
 import { LoadingSpinner } from "@/src/shared/components/LoadingSpinner";
 import { MetricCard } from "@/src/shared/components/MetricCard";
 import { RetailBadge } from "@/src/shared/components/RetailBadge";
-import { formatCurrency } from "@/src/shared/utils/formatCurrency";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const getCategorySummary = (categories: string[]) => {
-  const counts = categories.reduce<Record<string, number>>((acc, category) => {
-    acc[category] = (acc[category] ?? 0) + 1;
+const getShiftSummary = (shifts: string[]) => {
+  const counts = shifts.reduce<Record<string, number>>((acc, shift) => {
+    acc[shift] = (acc[shift] ?? 0) + 1;
     return acc;
   }, {});
 
   return Object.entries(counts)
-    .map(([category, total]) => ({ category, total }))
+    .map(([shift, total]) => ({ shift, total }))
     .sort((left, right) => right.total - left.total);
 };
 
 export function DashboardScreen() {
-  const storesQuery = useStoresQuery();
-  const productsQuery = useProductsQuery();
+  const schoolsQuery = useSchoolsQuery();
+  const classesQuery = useClassesQuery();
 
-  if (storesQuery.isLoading || productsQuery.isLoading) {
+  if (schoolsQuery.isLoading || classesQuery.isLoading) {
     return <LoadingSpinner label="Montando a visao operacional" />;
   }
 
-  if (storesQuery.isError || productsQuery.isError) {
+  if (schoolsQuery.isError || classesQuery.isError) {
     const description = [
-      storesQuery.error?.message,
-      productsQuery.error?.message,
+      schoolsQuery.error?.message,
+      classesQuery.error?.message,
     ]
       .filter(Boolean)
       .join(" ");
@@ -50,51 +49,44 @@ export function DashboardScreen() {
           description={
             description || "Tente novamente para recuperar a visao do negocio."
           }
-          actionLabel="Ir para lojas"
-          onAction={() => router.push("/stores")}
+          actionLabel="Ir para escolas"
+          onAction={() => router.push("/schools")}
         />
       </Box>
     );
   }
 
-  const stores = storesQuery.data ?? [];
-  const products = productsQuery.data ?? [];
+  const schools = schoolsQuery.data ?? [];
+  const classes = classesQuery.data ?? [];
 
-  if (stores.length === 0 && products.length === 0) {
+  if (schools.length === 0 && classes.length === 0) {
     return (
       <Box className="flex-1 bg-background-0 px-5 py-6">
         <EmptyState
-          title="Seu painel retail começa pelas lojas"
-          description="Crie a primeira loja para acompanhar catalogo, mix de categorias e prioridades da operacao."
-          actionLabel="Cadastrar loja"
-          onAction={() => router.push("/stores")}
+          title="Seu painel escolar começa pelas escolas"
+          description="Crie a primeira escola para acompanhar as turmas e gerenciar as unidades educacionais."
+          actionLabel="Cadastrar escola"
+          onAction={() => router.push("/schools")}
         />
       </Box>
     );
   }
 
-  const totalStores = stores.length;
-  const totalProducts = products.length;
-  const catalogValue = products.reduce(
-    (total, product) => total + product.price,
-    0,
-  );
-  const averageTicket = totalProducts > 0 ? catalogValue / totalProducts : 0;
-  const averageMix = totalStores > 0 ? totalProducts / totalStores : 0;
-  const topStore = [...stores].sort(
-    (left, right) => right.productsCount - left.productsCount,
+  const totalSchools = schools.length;
+  const totalClasses = classes.length;
+  const averageClassesPerSchool =
+    totalSchools > 0 ? totalClasses / totalSchools : 0;
+  const topSchool = [...schools].sort(
+    (left, right) => right.classesCount - left.classesCount,
   )[0];
-  const premiumProduct = [...products].sort(
-    (left, right) => right.price - left.price,
-  )[0];
-  const categorySummary = getCategorySummary(
-    products.map((product) => product.category),
+  const shiftSummary = getShiftSummary(
+    classes.map((schoolClass) => schoolClass.shift),
   );
-  const leadingCategory = categorySummary[0];
-  const highlightedStores = [...stores]
-    .sort((left, right) => right.productsCount - left.productsCount)
+  const leadingShift = shiftSummary[0];
+  const highlightedSchools = [...schools]
+    .sort((left, right) => right.classesCount - left.classesCount)
     .slice(0, 3);
-  const totalCatalogItems = Math.max(totalProducts, 1);
+  const totalClassItems = Math.max(totalClasses, 1);
 
   return (
     <SafeAreaView className="flex-1 bg-background-0">
@@ -105,30 +97,30 @@ export function DashboardScreen() {
         <Box className="rounded-[32px] border border-tertiary-300 bg-tertiary-100 px-5 py-6">
           <VStack className="gap-5">
             <VStack className="gap-2">
-              <RetailBadge label="Retail manager" tone="accent" />
+              <RetailBadge label="Gerenciamento Escolar" tone="accent" />
               <Heading className="text-typography-950" size="2xl">
-                Operacao, catalogo e prioridades no mesmo painel.
+                Escolas, turmas e turnos em um so painel.
               </Heading>
               <Text className="text-typography-700" size="sm">
-                Acompanhe a rede, identifique a loja mais forte e encontre
-                rapido onde o mix ainda precisa crescer.
+                Acompanhe as unidades, identifique a escola com mais turmas e
+                encontre rapido onde ainda e necessario criar classes.
               </Text>
             </VStack>
 
             <HStack className="flex-wrap gap-3">
-              <Button onPress={() => router.push("/stores")}>
-                <ButtonText>Abrir lojas</ButtonText>
+              <Button onPress={() => router.push("/schools")}>
+                <ButtonText>Abrir escolas</ButtonText>
               </Button>
               <Button
                 action="secondary"
                 variant="outline"
                 onPress={() => {
-                  if (topStore) {
-                    router.push(`/stores/${topStore.id}` as never);
+                  if (topSchool) {
+                    router.push(`/schools/${topSchool.id}` as never);
                   }
                 }}
               >
-                <ButtonText>Loja em foco</ButtonText>
+                <ButtonText>Escola em foco</ButtonText>
               </Button>
             </HStack>
           </VStack>
@@ -136,11 +128,11 @@ export function DashboardScreen() {
 
         <HStack className="flex-wrap gap-3">
           <MetricCard
-            title="Lojas ativas"
-            value={String(totalStores)}
+            title="Escolas ativas"
+            value={String(totalSchools)}
             helper={
-              topStore
-                ? `${topStore.name} lidera com ${topStore.productsCount} SKUs`
+              topSchool
+                ? `${topSchool.name} lidera com ${topSchool.classesCount} turmas`
                 : "Sem destaque ainda"
             }
             badge="rede"
@@ -148,33 +140,29 @@ export function DashboardScreen() {
             className="min-w-[48%]"
           />
           <MetricCard
-            title="SKUs no catalogo"
-            value={String(totalProducts)}
+            title="Turmas cadastradas"
+            value={String(totalClasses)}
             helper={
-              leadingCategory
-                ? `${leadingCategory.category} e a maior categoria`
-                : "Monte seu primeiro mix"
+              leadingShift
+                ? `${leadingShift.shift} e o maior turno`
+                : "Crie a primeira turma"
             }
-            badge="catalogo"
+            badge="turmas"
             className="min-w-[48%]"
           />
           <MetricCard
-            title="Ticket medio"
-            value={formatCurrency(averageTicket)}
-            helper={
-              premiumProduct
-                ? `${premiumProduct.name} e o produto premium`
-                : "Sem ticket calculado"
-            }
-            badge="preco"
-            className="min-w-[48%]"
-          />
-          <MetricCard
-            title="Mix por loja"
-            value={`${averageMix.toFixed(1)} itens`}
-            helper="Media atual de produtos por unidade"
+            title="Media por escola"
+            value={`${averageClassesPerSchool.toFixed(1)} turmas`}
+            helper="Media atual de turmas por unidade"
             badge="ritmo"
             tone="success"
+            className="min-w-[48%]"
+          />
+          <MetricCard
+            title="Turnos oferecidos"
+            value={String(shiftSummary.length)}
+            helper="Diversidade de horarios na rede"
+            badge="horarios"
             className="min-w-[48%]"
           />
         </HStack>
@@ -191,39 +179,38 @@ export function DashboardScreen() {
             <VStack className="gap-3">
               <Box className="rounded-2xl border border-outline-200 bg-background-0 px-4 py-4">
                 <VStack className="gap-1">
-                  <RetailBadge label="Loja mais forte" tone="success" />
+                  <RetailBadge label="Escola com mais turmas" tone="success" />
                   <Heading size="md">
-                    {topStore?.name ?? "Sem loja em destaque"}
+                    {topSchool?.name ?? "Sem escola em destaque"}
                   </Heading>
                   <Text className="text-typography-600" size="sm">
-                    {topStore
-                      ? `${topStore.productsCount} produtos cadastrados e maior densidade do catalogo.`
-                      : "Cadastre lojas para comparar a operacao."}
+                    {topSchool
+                      ? `${topSchool.classesCount} turmas cadastradas e maior cobertura da rede.`
+                      : "Cadastre escolas para comparar a operacao."}
                   </Text>
                 </VStack>
               </Box>
 
               <Box className="rounded-2xl border border-outline-200 bg-background-0 px-4 py-4">
                 <VStack className="gap-1">
-                  <RetailBadge label="Categoria lider" tone="warning" />
+                  <RetailBadge label="Turno lider" tone="warning" />
                   <Heading size="md">
-                    {leadingCategory?.category ?? "Sem categoria lider"}
+                    {leadingShift?.shift ?? "Sem turno lider"}
                   </Heading>
                   <Text className="text-typography-600" size="sm">
-                    {leadingCategory
-                      ? `${leadingCategory.total} itens concentram hoje a maior parte do mix.`
-                      : "Adicione produtos para enxergar o mix de categorias."}
+                    {leadingShift
+                      ? `${leadingShift.total} turmas concentram hoje a maior parte das classes.`
+                      : "Adicione turmas para enxergar a distribuicao por turno."}
                   </Text>
                 </VStack>
               </Box>
 
               <Box className="rounded-2xl border border-outline-200 bg-background-0 px-4 py-4">
                 <VStack className="gap-1">
-                  <RetailBadge label="Valor do mix" tone="accent" />
-                  <Heading size="md">{formatCurrency(catalogValue)}</Heading>
+                  <RetailBadge label="Total de turmas" tone="accent" />
+                  <Heading size="md">{totalClasses} turmas</Heading>
                   <Text className="text-typography-600" size="sm">
-                    Soma simples dos valores cadastrados para leitura rapida do
-                    catalogo atual.
+                    Somatorio das turmas cadastradas em toda a rede escolar.
                   </Text>
                 </VStack>
               </Box>
@@ -235,15 +222,15 @@ export function DashboardScreen() {
           <VStack className="gap-4">
             <VStack className="gap-1">
               <Text className="text-2xs font-bold uppercase tracking-[0.9px] text-typography-500">
-                Lojas em foco
+                Escolas em foco
               </Text>
               <Heading size="lg">Rede prioritaria</Heading>
             </VStack>
 
             <VStack className="gap-3">
-              {highlightedStores.map((store, index) => (
+              {highlightedSchools.map((school, index) => (
                 <Box
-                  key={store.id}
+                  key={school.id}
                   className="rounded-2xl border border-outline-200 bg-background-0 px-4 py-4"
                 >
                   <VStack className="gap-3">
@@ -255,17 +242,17 @@ export function DashboardScreen() {
                           >
                             #{index + 1}
                           </RetailBadge>
-                          <Heading size="md">{store.name}</Heading>
+                          <Heading size="md">{school.name}</Heading>
                         </HStack>
                         <Text className="text-typography-600" size="sm">
-                          {store.address}
+                          {school.address}
                         </Text>
                       </VStack>
 
                       <RetailBadge
-                        tone={store.productsCount > 0 ? "success" : "warning"}
+                        tone={school.classesCount > 0 ? "success" : "warning"}
                       >
-                        {store.productsCount} SKUs
+                        {school.classesCount} turmas
                       </RetailBadge>
                     </HStack>
 
@@ -273,10 +260,10 @@ export function DashboardScreen() {
                       action="secondary"
                       variant="outline"
                       onPress={() =>
-                        router.push(`/stores/${store.id}` as never)
+                        router.push(`/schools/${school.id}` as never)
                       }
                     >
-                      <ButtonText>Ver operacao da loja</ButtonText>
+                      <ButtonText>Ver detalhes da escola</ButtonText>
                     </Button>
                   </VStack>
                 </Box>
@@ -289,26 +276,26 @@ export function DashboardScreen() {
           <VStack className="gap-4">
             <VStack className="gap-1">
               <Text className="text-2xs font-bold uppercase tracking-[0.9px] text-typography-500">
-                Mix de categorias
+                Distribuicao por turno
               </Text>
-              <Heading size="lg">Distribuicao do catalogo</Heading>
+              <Heading size="lg">Turmas por periodo</Heading>
             </VStack>
 
             <VStack className="gap-3">
-              {categorySummary.slice(0, 4).map((item) => {
-                const share = item.total / totalCatalogItems;
+              {shiftSummary.slice(0, 4).map((item) => {
+                const share = item.total / totalClassItems;
 
                 return (
                   <VStack
-                    key={item.category}
+                    key={item.shift}
                     className="gap-2 rounded-2xl border border-outline-200 bg-background-0 px-4 py-4"
                   >
                     <HStack className="items-center justify-between gap-3">
                       <Text bold size="sm">
-                        {item.category}
+                        {item.shift}
                       </Text>
                       <RetailBadge tone="neutral">
-                        {item.total} itens
+                        {item.total} turmas
                       </RetailBadge>
                     </HStack>
 
@@ -320,7 +307,7 @@ export function DashboardScreen() {
                     </Box>
 
                     <Text className="text-typography-600" size="sm">
-                      {(share * 100).toFixed(0)}% do mix atual.
+                      {(share * 100).toFixed(0)}% das turmas atuais.
                     </Text>
                   </VStack>
                 );

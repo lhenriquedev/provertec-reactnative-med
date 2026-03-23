@@ -1,29 +1,29 @@
-import type { ProductInput, StoreInput } from "@/src/server/types";
+import type { SchoolClassInput, SchoolInput } from "@/src/server/types";
 import { z } from "zod";
 
-type ProductParserOptions = {
-  requireStoreId: boolean;
+type SchoolClassParserOptions = {
+  requireSchoolId: boolean;
 };
 
 const nonEmptyTrimmedStringSchema = z.string().trim().min(1);
 
-const storeInputSchema = z.object({
+const schoolInputSchema = z.object({
   name: nonEmptyTrimmedStringSchema,
   address: nonEmptyTrimmedStringSchema,
 });
 
-const baseProductInputSchema = z.object({
+const baseSchoolClassInputSchema = z.object({
   name: nonEmptyTrimmedStringSchema,
-  category: nonEmptyTrimmedStringSchema,
-  price: z.number().finite().gte(0),
+  shift: nonEmptyTrimmedStringSchema,
+  schoolYear: nonEmptyTrimmedStringSchema,
 });
 
-const productWithStoreIdSchema = baseProductInputSchema.extend({
-  storeId: nonEmptyTrimmedStringSchema,
+const schoolClassWithSchoolIdSchema = baseSchoolClassInputSchema.extend({
+  schoolId: nonEmptyTrimmedStringSchema,
 });
 
-const productWithoutRequiredStoreIdSchema = baseProductInputSchema.extend({
-  storeId: z
+const schoolClassWithoutRequiredSchoolIdSchema = baseSchoolClassInputSchema.extend({
+  schoolId: z
     .unknown()
     .optional()
     .transform((value) => {
@@ -36,18 +36,18 @@ const productWithoutRequiredStoreIdSchema = baseProductInputSchema.extend({
     }),
 });
 
-export function parseStoreInput(raw: unknown): StoreInput | null {
-  const result = storeInputSchema.safeParse(raw);
+export function parseSchoolInput(raw: unknown): SchoolInput | null {
+  const result = schoolInputSchema.safeParse(raw);
   return result.success ? result.data : null;
 }
 
-export function parseProductInput(
+export function parseSchoolClassInput(
   raw: unknown,
-  options: ProductParserOptions
-): ProductInput | null {
-  const schema = options.requireStoreId
-    ? productWithStoreIdSchema
-    : productWithoutRequiredStoreIdSchema;
+  options: SchoolClassParserOptions
+): SchoolClassInput | null {
+  const schema = options.requireSchoolId
+    ? schoolClassWithSchoolIdSchema
+    : schoolClassWithoutRequiredSchoolIdSchema;
   const result = schema.safeParse(raw);
 
   return result.success ? result.data : null;

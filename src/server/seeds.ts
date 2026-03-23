@@ -2,58 +2,58 @@ import type { Server } from "miragejs";
 
 export function seedServer(server: Server) {
   server.db.loadData({
-    stores: [
+    schools: [
       {
         id: "1",
-        name: "Loja Centro",
+        name: "Escola Municipal João da Silva",
         address: "Rua das Flores, 120",
       },
       {
         id: "2",
-        name: "Loja Norte",
+        name: "Escola Estadual Maria Santos",
         address: "Avenida Brasil, 890",
       },
       {
         id: "3",
-        name: "Loja Sul",
-        address: "Rua do Comercio, 45",
+        name: "Escola Municipal Pedro Oliveira",
+        address: "Rua do Comércio, 45",
       },
     ],
-    products: [
+    classes: [
       {
         id: "1",
-        name: "Camiseta Basica",
-        category: "Roupas",
-        price: 59.9,
-        storeId: "1",
+        name: "1º Ano A",
+        shift: "Manhã",
+        schoolYear: "2025",
+        schoolId: "1",
       },
       {
         id: "2",
-        name: "Tenis Casual",
-        category: "Calcados",
-        price: 199.9,
-        storeId: "1",
+        name: "2º Ano B",
+        shift: "Tarde",
+        schoolYear: "2025",
+        schoolId: "1",
       },
       {
         id: "3",
-        name: "Fone Bluetooth",
-        category: "Eletronicos",
-        price: 249.9,
-        storeId: "2",
+        name: "3º Ano A",
+        shift: "Manhã",
+        schoolYear: "2025",
+        schoolId: "2",
       },
       {
         id: "4",
-        name: "Mouse Sem Fio",
-        category: "Eletronicos",
-        price: 129.9,
-        storeId: "2",
+        name: "4º Ano B",
+        shift: "Tarde",
+        schoolYear: "2025",
+        schoolId: "2",
       },
       {
         id: "5",
-        name: "Garrafa Termica",
-        category: "Casa",
-        price: 89.9,
-        storeId: "3",
+        name: "5º Ano A",
+        shift: "Manhã",
+        schoolYear: "2025",
+        schoolId: "3",
       },
     ],
   });

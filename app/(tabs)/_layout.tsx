@@ -53,13 +53,13 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="stores"
+        name="schools"
         options={{
-          title: "Lojas",
+          title: "Escolas",
           tabBarIcon: ({ color, size }) => (
             <MaterialCommunityIcons
               color={color}
-              name="storefront-outline"
+              name="school-outline"
               size={size}
             />
           ),

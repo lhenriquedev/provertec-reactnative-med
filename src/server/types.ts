@@ -1,68 +1,68 @@
-export type StoreInput = {
+export type SchoolInput = {
   name: string;
   address: string;
 };
 
-export type ProductInput = {
+export type SchoolClassInput = {
   name: string;
-  category: string;
-  price: number;
-  storeId: string;
+  shift: string;
+  schoolYear: string;
+  schoolId: string;
 };
 
-export type SerializedStore = StoreInput & {
+export type SerializedSchool = SchoolInput & {
   id: string;
-  productsCount: number;
+  classesCount: number;
 };
 
-export type SerializedProduct = {
+export type SerializedSchoolClass = {
   id: string;
   name: string;
-  category: string;
-  price: number;
-  storeId: string;
+  shift: string;
+  schoolYear: string;
+  schoolId: string;
 };
 
-export type ProductModelShape = SerializedProduct & {
+export type SchoolClassModelShape = SerializedSchoolClass & {
   update: (attrs: {
     name: string;
-    category: string;
-    price: number;
-  }) => ProductModelShape;
+    shift: string;
+    schoolYear: string;
+  }) => SchoolClassModelShape;
   destroy: () => void;
 };
 
-export type StoreModelShape = StoreInput & {
+export type SchoolModelShape = SchoolInput & {
   id: string;
-  update: (attrs: StoreInput) => StoreModelShape;
-  products: {
+  update: (attrs: SchoolInput) => SchoolModelShape;
+  classes: {
     length: number;
-    models: ProductModelShape[];
+    models: SchoolClassModelShape[];
   };
   destroy: () => void;
 };
 
 export type MockSchemaShape = {
-  stores: {
+  schools: {
     all: () => {
-      models: StoreModelShape[];
+      models: SchoolModelShape[];
     };
-    find: (id: string) => StoreModelShape | null;
-    create: (attrs: StoreInput) => StoreModelShape;
+    find: (id: string) => SchoolModelShape | null;
+    create: (attrs: SchoolInput) => SchoolModelShape;
   };
-  products: {
+  classes: {
     all: () => {
-      models: ProductModelShape[];
+      models: SchoolClassModelShape[];
     };
-    where: (query: { storeId: string }) => {
-      models: ProductModelShape[];
+    where: (query: { schoolId: string }) => {
+      models: SchoolClassModelShape[];
     };
-    find: (id: string) => ProductModelShape | null;
+    find: (id: string) => SchoolClassModelShape | null;
     create: (attrs: {
       name: string;
-      category: string;
-      price: number;
-      store: StoreModelShape;
-    }) => ProductModelShape;
+      shift: string;
+      schoolYear: string;
+      school: SchoolModelShape;
+    }) => SchoolClassModelShape;
   };
 };

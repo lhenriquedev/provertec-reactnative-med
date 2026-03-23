@@ -1,6 +1,6 @@
 # Provertec React Native
 
-Aplicativo mobile/web com Expo Router para gestao de lojas e produtos.
+Aplicativo mobile/web com Expo Router para gestão de escolas e turmas.
 
 ## Sumario
 
@@ -77,14 +77,14 @@ npm run web
 
 ## Scripts uteis
 
-| Script | Comando | Descricao |
-| --- | --- | --- |
-| Start | `npm run start` | Inicia Expo Dev Server |
+| Script  | Comando           | Descricao                |
+| ------- | ----------------- | ------------------------ |
+| Start   | `npm run start`   | Inicia Expo Dev Server   |
 | Android | `npm run android` | Abre no emulador Android |
-| iOS | `npm run ios` | Abre no simulador iOS |
-| Web | `npm run web` | Abre no navegador |
-| Lint | `npm run lint` | Executa lint via Expo |
-| Test | `npm run test` | Executa testes com Jest |
+| iOS     | `npm run ios`     | Abre no simulador iOS    |
+| Web     | `npm run web`     | Abre no navegador        |
+| Lint    | `npm run lint`    | Executa lint via Expo    |
+| Test    | `npm run test`    | Executa testes com Jest  |
 
 ## Arquitetura
 
@@ -97,18 +97,18 @@ Estrutura principal do projeto:
 │   └── (tabs)/                 # Navegacao por abas
 │       ├── _layout.tsx
 │       ├── index.tsx           # Dashboard
-│       └── stores/
-│           ├── index.tsx       # Lista de lojas
+│       └── schools/
+│           ├── index.tsx       # Lista de escolas
 │           └── [id]/
-│               ├── index.tsx   # Detalhe da loja
-│               └── products/
+│               ├── index.tsx   # Detalhe da escola
+│               └── classes/
 │                   ├── index.tsx
-│                   └── [productId].tsx
+│                   └── [classId].tsx
 ├── src/
 │   ├── features/               # UI e regras por feature
 │   │   ├── dashboard/
-│   │   ├── stores/
-│   │   └── products/
+│   │   ├── schools/
+│   │   └── classes/
 │   ├── domain/                 # Contratos, schemas, servicos HTTP
 │   ├── infra/                  # Cliente HTTP, queryClient, tema
 │   ├── server/                 # MirageJS (rotas, seeds, serializers)
@@ -124,11 +124,11 @@ Estrutura principal do projeto:
 
 As rotas sao definidas por arquivos em `app/`:
 
-- `/` -> `app/(tabs)/index.tsx`
-- `/stores` -> `app/(tabs)/stores/index.tsx`
-- `/stores/:id` -> `app/(tabs)/stores/[id]/index.tsx`
-- `/stores/:id/products` -> `app/(tabs)/stores/[id]/products/index.tsx`
-- `/stores/:id/products/:productId` -> `app/(tabs)/stores/[id]/products/[productId].tsx`
+- `/` -> `app/(tabs)/index.tsx` (Dashboard)
+- `/schools` -> `app/(tabs)/schools/index.tsx` (Lista de escolas)
+- `/schools/:id` -> `app/(tabs)/schools/[id]/index.tsx` (Detalhe da escola)
+- `/schools/:id/classes` -> `app/(tabs)/schools/[id]/classes/index.tsx` (Turmas da escola)
+- `/schools/:id/classes/:classId` -> `app/(tabs)/schools/[id]/classes/[classId].tsx` (Detalhe da turma)
 
 ## Camadas e fluxo de dados
 
@@ -158,16 +158,16 @@ O servidor mock e iniciado no `app/_layout.tsx` via `initializeMockServer()`.
 Endpoints disponiveis:
 
 - `GET /api/health`
-- `GET /api/stores`
-- `GET /api/stores/:id`
-- `POST /api/stores`
-- `PUT /api/stores/:id`
-- `DELETE /api/stores/:id`
-- `GET /api/products?storeId=...`
-- `GET /api/products/:id`
-- `POST /api/products`
-- `PUT /api/products/:id`
-- `DELETE /api/products/:id`
+- `GET /api/schools`
+- `GET /api/schools/:id`
+- `POST /api/schools`
+- `PUT /api/schools/:id`
+- `DELETE /api/schools/:id`
+- `GET /api/classes?schoolId=...`
+- `GET /api/classes/:id`
+- `POST /api/classes`
+- `PUT /api/classes/:id`
+- `DELETE /api/classes/:id`
 
 Seeds iniciais ficam em `src/server/seeds.ts`.
 
