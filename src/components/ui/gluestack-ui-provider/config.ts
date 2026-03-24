@@ -2,9 +2,9 @@
 
 import { vars } from 'nativewind';
 
-import { STITCH_THEME_TOKENS } from '@/src/infra/theme/stitch-palette';
+import { GLUESTACK_THEME_TOKENS } from './theme';
 
 export const config = {
-  dark: vars(STITCH_THEME_TOKENS.dark),
-  light: vars(STITCH_THEME_TOKENS.light),
+  dark: vars(GLUESTACK_THEME_TOKENS.dark),
+  light: vars(GLUESTACK_THEME_TOKENS.light),
 };

@@ -5,26 +5,26 @@
 
 import { Platform } from 'react-native';
 
-import { STITCH_THEME } from '@/src/infra/theme/stitch-palette';
+import { APP_THEME } from '@/src/components/ui/gluestack-ui-provider/theme';
 
-const tintColorLight = STITCH_THEME.light.primary;
-const tintColorDark = STITCH_THEME.dark.primary;
+const tintColorLight = APP_THEME.light.primary;
+const tintColorDark = APP_THEME.dark.primary;
 
 export const Colors = {
   light: {
-    text: STITCH_THEME.light.textStrong,
-    background: STITCH_THEME.light.background,
+    text: APP_THEME.light.textStrong,
+    background: APP_THEME.light.background,
     tint: tintColorLight,
-    icon: STITCH_THEME.light.textMuted,
-    tabIconDefault: STITCH_THEME.light.textMuted,
+    icon: APP_THEME.light.textMuted,
+    tabIconDefault: APP_THEME.light.textMuted,
     tabIconSelected: tintColorLight,
   },
   dark: {
-    text: STITCH_THEME.dark.textStrong,
-    background: STITCH_THEME.dark.background,
+    text: APP_THEME.dark.textStrong,
+    background: APP_THEME.dark.background,
     tint: tintColorDark,
-    icon: STITCH_THEME.dark.textMuted,
-    tabIconDefault: STITCH_THEME.dark.textMuted,
+    icon: APP_THEME.dark.textMuted,
+    tabIconDefault: APP_THEME.dark.textMuted,
     tabIconSelected: tintColorDark,
   },
 };

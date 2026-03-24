@@ -5,15 +5,14 @@ import React from "react";
 
 import { HapticTab } from "@/src/components/haptic-tab";
 import {
-  STITCH_COLOR_MODE,
   getTabBarPalette,
-} from "@/src/infra/theme/stitch-palette";
+} from "@/src/components/ui/gluestack-ui-provider/theme";
 
 export default function TabLayout() {
   const { colorScheme } = useColorScheme();
   const isDark = colorScheme === "dark";
   const tabBarPalette = getTabBarPalette(
-    isDark ? STITCH_COLOR_MODE.dark : STITCH_COLOR_MODE.light,
+    isDark ? "dark" : "light",
   );
 
   return (
