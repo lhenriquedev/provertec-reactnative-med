@@ -123,7 +123,7 @@ export function ClassDetailScreen() {
                   <MaterialCommunityIcons
                     name="arrow-left"
                     size={22}
-                    color="#F8FAFC"
+                    color="#FFFFFF"
                   />
                 </Pressable>
 
@@ -143,7 +143,7 @@ export function ClassDetailScreen() {
                       <MaterialCommunityIcons
                         name={getShiftIcon(schoolClass.shift)}
                         size={38}
-                        color="#F59E0B"
+                        color="#D9EA19"
                       />
                     </Box>
 
@@ -154,7 +154,7 @@ export function ClassDetailScreen() {
                           <MaterialCommunityIcons
                             name="school-outline"
                             size={16}
-                            color="#94A3B8"
+                            color="#80858B"
                           />
                           <Text
                             className="flex-1 text-typography-600"
@@ -185,7 +185,7 @@ export function ClassDetailScreen() {
                       <MaterialCommunityIcons
                         name="calendar"
                         size={20}
-                        color="#94A3B8"
+                        color="#80858B"
                       />
                       <VStack className="flex-1">
                         <Text className="text-typography-500" size="xs">
@@ -201,7 +201,7 @@ export function ClassDetailScreen() {
                       <MaterialCommunityIcons
                         name="clock-outline"
                         size={20}
-                        color="#94A3B8"
+                        color="#80858B"
                       />
                       <VStack className="flex-1">
                         <Text className="text-typography-500" size="xs">
@@ -217,7 +217,7 @@ export function ClassDetailScreen() {
                       <MaterialCommunityIcons
                         name="map-marker-outline"
                         size={20}
-                        color="#94A3B8"
+                        color="#80858B"
                       />
                       <VStack className="flex-1">
                         <Text className="text-typography-500" size="xs">
@@ -233,7 +233,7 @@ export function ClassDetailScreen() {
                       <MaterialCommunityIcons
                         name="identifier"
                         size={20}
-                        color="#94A3B8"
+                        color="#80858B"
                       />
                       <VStack className="flex-1">
                         <Text className="text-typography-500" size="xs">

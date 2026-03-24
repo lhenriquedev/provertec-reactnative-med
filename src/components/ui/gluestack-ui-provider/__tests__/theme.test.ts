@@ -6,19 +6,19 @@ import {
 
 describe('gluestack theme', () => {
   it('uses the requested brand colors', () => {
-    expect(APP_THEME.dark.primary).toBe('#2563EB');
-    expect(APP_THEME.dark.background).toBe('#08111F');
+    expect(APP_THEME.dark.primary).toBe('#D9EA19');
+    expect(APP_THEME.dark.background).toBe('#121616');
   });
 
   it('maps semantic tokens for NativeWind/Gluestack', () => {
-    expect(GLUESTACK_THEME_TOKENS.dark['--color-primary-600']).toBe('37 99 235');
-    expect(GLUESTACK_THEME_TOKENS.dark['--color-background-0']).toBe('8 17 31');
+    expect(GLUESTACK_THEME_TOKENS.dark['--color-primary-600']).toBe('217 234 25');
+    expect(GLUESTACK_THEME_TOKENS.dark['--color-background-0']).toBe('10 12 12');
   });
 
   it('returns the tab bar palette from the same source of truth', () => {
     expect(getTabBarPalette('dark')).toMatchObject({
-      activeTintColor: '#2563EB',
-      sceneBackgroundColor: '#08111F',
+      activeTintColor: '#D9EA19',
+      sceneBackgroundColor: '#121616',
     });
   });
 });

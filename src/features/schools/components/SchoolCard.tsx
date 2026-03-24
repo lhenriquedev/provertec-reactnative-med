@@ -31,8 +31,8 @@ export function SchoolCard({
             <RetailBadge
               label={`${school.classesCount} ${school.classesCount === 1 ? 'turma' : 'turmas'}`}
               tone="accent"
-              className="self-start border-tertiary-200 bg-tertiary-100"
-              textClassName="normal-case font-semibold tracking-normal text-tertiary-700"
+              className="self-start border-tertiary-300 bg-tertiary-100"
+              textClassName="normal-case font-semibold tracking-normal text-tertiary-800"
             />
 
             <VStack className="gap-1">
@@ -43,7 +43,7 @@ export function SchoolCard({
                 <MaterialCommunityIcons
                   name="map-marker-outline"
                   size={16}
-                  color="#94A3B8"
+                  color="#80858B"
                 />
                 <Text
                   className="flex-1 text-typography-600"
@@ -60,17 +60,17 @@ export function SchoolCard({
             <MaterialCommunityIcons
               name="school-outline"
               size={30}
-              color="#94A3B8"
+              color="#80858B"
             />
           </Box>
         </HStack>
 
         <HStack className="items-center gap-2 border-t border-outline-100 pt-3">
           <Button
-            className="h-11 flex-1 rounded-lg border-0 bg-tertiary-100"
+            className="h-11 flex-1 rounded-lg border-0 bg-primary-100"
             onPress={() => onOpenDetails(school)}
           >
-            <ButtonText className="text-tertiary-800">Ver detalhes</ButtonText>
+            <ButtonText className="text-primary-800">Ver detalhes</ButtonText>
           </Button>
 
           <Pressable
@@ -80,7 +80,7 @@ export function SchoolCard({
             <MaterialCommunityIcons
               name="pencil-outline"
               size={18}
-              color="#C4D0E3"
+              color="#A0A5AB"
             />
           </Pressable>
 

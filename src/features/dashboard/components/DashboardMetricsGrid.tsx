@@ -18,7 +18,7 @@ export function DashboardMetricsGrid({ metrics }: DashboardMetricsGridProps) {
   return (
     <VStack className="gap-3">
       <HStack className="items-center gap-2 px-1">
-        <MaterialCommunityIcons name="chart-line" size={18} color="#60A5FA" />
+        <MaterialCommunityIcons name="chart-line" size={18} color="#D9EA19" />
         <Text className="text-sm font-semibold text-typography-950">
           Métricas da rede
         </Text>

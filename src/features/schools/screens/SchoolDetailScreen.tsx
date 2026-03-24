@@ -62,7 +62,7 @@ function SchoolClassPreviewRow({
           <MaterialCommunityIcons
             name={getShiftIcon(schoolClass.shift)}
             size={22}
-            color="#F59E0B"
+            color="#D9EA19"
           />
         </Box>
 
@@ -81,7 +81,7 @@ function SchoolClassPreviewRow({
         <MaterialCommunityIcons
           name="chevron-right"
           size={22}
-          color="#94A3B8"
+          color="#80858B"
         />
       </HStack>
     </Pressable>
@@ -165,7 +165,7 @@ export function SchoolDetailScreen() {
                   <MaterialCommunityIcons
                     name="arrow-left"
                     size={22}
-                    color="#F8FAFC"
+                    color="#FFFFFF"
                   />
                 </Pressable>
 
@@ -183,7 +183,7 @@ export function SchoolDetailScreen() {
                       <MaterialCommunityIcons
                         name="school-outline"
                         size={38}
-                        color="#F59E0B"
+                        color="#D9EA19"
                       />
                     </Box>
 
@@ -194,7 +194,7 @@ export function SchoolDetailScreen() {
                           <MaterialCommunityIcons
                             name="map-marker-outline"
                             size={16}
-                            color="#94A3B8"
+                            color="#80858B"
                           />
                           <Text
                             className="flex-1 text-typography-600"

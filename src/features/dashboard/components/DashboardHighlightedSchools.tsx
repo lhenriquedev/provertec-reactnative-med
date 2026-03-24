@@ -26,7 +26,7 @@ export function DashboardHighlightedSchools({
           <MaterialCommunityIcons
             name="office-building"
             size={18}
-            color="#60A5FA"
+            color="#D9EA19"
           />
           <Text className="text-sm font-semibold text-typography-950">
             Escolas em destaque
@@ -53,13 +53,13 @@ export function DashboardHighlightedSchools({
               <Box
                 className="size-10 items-center justify-center rounded-full"
                 style={{
-                  backgroundColor: school.rank === 1 ? "#172554" : "#16253B",
+                  backgroundColor: school.rank === 1 ? "#1A1E1E" : "#2A2E30",
                 }}
               >
                 <Text
                   className="text-sm font-bold"
                   style={{
-                    color: school.rank === 1 ? "#F59E0B" : "#C4D0E3",
+                    color: school.rank === 1 ? "#D9EA19" : "#A0A5AB",
                   }}
                 >
                   #{school.rank}

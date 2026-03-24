@@ -24,8 +24,8 @@ export function ClassCard({ schoolClass, onEdit, onDelete }: ClassCardProps) {
             <RetailBadge
               label={schoolClass.shift}
               tone="accent"
-              className="self-start border-tertiary-200 bg-tertiary-100"
-              textClassName="normal-case font-semibold tracking-normal text-tertiary-700"
+              className="self-start border-tertiary-300 bg-tertiary-100"
+              textClassName="normal-case font-semibold tracking-normal text-tertiary-800"
             />
 
             <VStack className="gap-1">
@@ -42,7 +42,7 @@ export function ClassCard({ schoolClass, onEdit, onDelete }: ClassCardProps) {
             <MaterialCommunityIcons
               name="account-group-outline"
               size={24}
-              color="#94A3B8"
+              color="#80858B"
             />
           </Box>
         </HStack>
@@ -55,7 +55,7 @@ export function ClassCard({ schoolClass, onEdit, onDelete }: ClassCardProps) {
             <MaterialCommunityIcons
               name="pencil-outline"
               size={18}
-              color="#C4D0E3"
+              color="#A0A5AB"
             />
           </Pressable>
 

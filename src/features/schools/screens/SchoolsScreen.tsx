@@ -71,7 +71,7 @@ function SchoolsContent({
               <MaterialCommunityIcons
                 name="school-outline"
                 size={34}
-                color="#94A3B8"
+                color="#80858B"
               />
             </Box>
 
@@ -205,13 +205,13 @@ export function SchoolsScreen() {
             <MaterialCommunityIcons
               name="magnify"
               size={20}
-              color="#94A3B8"
+              color="#80858B"
             />
             <TextInput
               value={searchTerm}
               onChangeText={setSearchTerm}
               placeholder="Buscar por nome ou endereço..."
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor="#80858B"
               className="flex-1 px-2 text-sm text-typography-950"
               autoCorrect={false}
               autoCapitalize="none"

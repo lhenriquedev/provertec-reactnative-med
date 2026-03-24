@@ -21,7 +21,7 @@ export function DashboardShiftDistribution({
   return (
     <VStack className="gap-3">
       <HStack className="items-center gap-2 px-1">
-        <MaterialCommunityIcons name="timetable" size={18} color="#60A5FA" />
+        <MaterialCommunityIcons name="timetable" size={18} color="#D9EA19" />
         <Text className="text-sm font-semibold text-typography-950">
           Distribuição por turno
         </Text>

@@ -25,7 +25,7 @@ export function DashboardPrioritySection({
           <MaterialCommunityIcons
             name="lightning-bolt"
             size={18}
-            color="#F59E0B"
+            color="#D9EA19"
           />
         <Text className="text-sm font-semibold text-typography-950">
           Prioridades do dia
