@@ -119,13 +119,13 @@ const buttonStyle = tva({
 });
 
 const buttonTextStyle = tva({
-  base: 'text-typography-0 font-semibold web:select-none',
+  base: 'text-typography-950 font-semibold web:select-none',
   parentVariants: {
     action: {
       primary:
-        'text-primary-600 data-[hover=true]:text-primary-600 data-[active=true]:text-primary-700',
+        'text-primary-400 data-[hover=true]:text-primary-300 data-[active=true]:text-primary-200',
       secondary:
-        'text-typography-500 data-[hover=true]:text-typography-600 data-[active=true]:text-typography-700',
+        'text-typography-800 data-[hover=true]:text-typography-900 data-[active=true]:text-typography-950',
       positive:
         'text-success-600 data-[hover=true]:text-success-600 data-[active=true]:text-success-700',
       negative:
@@ -135,7 +135,7 @@ const buttonTextStyle = tva({
       link: 'data-[hover=true]:underline data-[active=true]:underline',
       outline: '',
       solid:
-        'text-typography-0 data-[hover=true]:text-typography-0 data-[active=true]:text-typography-0',
+        'text-typography-950 data-[hover=true]:text-typography-950 data-[active=true]:text-typography-950',
     },
     size: {
       xs: 'text-xs',
@@ -150,13 +150,13 @@ const buttonTextStyle = tva({
       variant: 'solid',
       action: 'primary',
       class:
-        'text-typography-0 data-[hover=true]:text-typography-0 data-[active=true]:text-typography-0',
+        'text-typography-950 data-[hover=true]:text-typography-950 data-[active=true]:text-typography-950',
     },
     {
       variant: 'solid',
       action: 'secondary',
       class:
-        'text-typography-800 data-[hover=true]:text-typography-800 data-[active=true]:text-typography-800',
+        'text-typography-950 data-[hover=true]:text-typography-950 data-[active=true]:text-typography-950',
     },
     {
       variant: 'solid',
@@ -215,9 +215,9 @@ const buttonIconStyle = tva({
     },
     action: {
       primary:
-        'text-primary-600 data-[hover=true]:text-primary-600 data-[active=true]:text-primary-700',
+        'text-primary-400 data-[hover=true]:text-primary-300 data-[active=true]:text-primary-200',
       secondary:
-        'text-typography-500 data-[hover=true]:text-typography-600 data-[active=true]:text-typography-700',
+        'text-typography-800 data-[hover=true]:text-typography-900 data-[active=true]:text-typography-950',
       positive:
         'text-success-600 data-[hover=true]:text-success-600 data-[active=true]:text-success-700',
 
@@ -230,13 +230,13 @@ const buttonIconStyle = tva({
       variant: 'solid',
       action: 'primary',
       class:
-        'text-typography-0 data-[hover=true]:text-typography-0 data-[active=true]:text-typography-0',
+        'text-typography-950 data-[hover=true]:text-typography-950 data-[active=true]:text-typography-950',
     },
     {
       variant: 'solid',
       action: 'secondary',
       class:
-        'text-typography-800 data-[hover=true]:text-typography-800 data-[active=true]:text-typography-800',
+        'text-typography-950 data-[hover=true]:text-typography-950 data-[active=true]:text-typography-950',
     },
     {
       variant: 'solid',

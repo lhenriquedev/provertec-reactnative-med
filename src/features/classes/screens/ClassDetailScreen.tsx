@@ -10,6 +10,7 @@ import { Heading } from "@/src/components/ui/heading";
 import { HStack } from "@/src/components/ui/hstack";
 import { Text } from "@/src/components/ui/text";
 import { VStack } from "@/src/components/ui/vstack";
+import { ClassDetailSkeleton } from "@/src/features/classes/components/ClassDetailSkeleton";
 import { DeleteClassAlertDialog } from "@/src/features/classes/components/DeleteClassAlertDialog";
 import { EditClassActionsheet } from "@/src/features/classes/components/EditClassActionsheet";
 import {
@@ -19,7 +20,6 @@ import {
 import type { SchoolClassUpdateInput } from "@/src/features/classes/types/class.types";
 import { useSchoolDetails } from "@/src/features/schools/hooks/useSchools";
 import { EmptyState } from "@/src/shared/components/EmptyState";
-import { LoadingSpinner } from "@/src/shared/components/LoadingSpinner";
 import { RetailBadge } from "@/src/shared/components/RetailBadge";
 
 import { getClassErrorMessage } from "@/src/features/classes/utils/getClassErrorMessage";
@@ -40,13 +40,13 @@ const getShiftIcon = (shift: string) => {
 const getShiftColor = (shift: string) => {
   switch (shift.toLowerCase()) {
     case "manha":
-      return "bg-orange-100";
+      return "bg-tertiary-100";
     case "tarde":
-      return "bg-blue-100";
+      return "bg-primary-100";
     case "noite":
-      return "bg-indigo-100";
+      return "bg-background-200";
     default:
-      return "bg-gray-100";
+      return "bg-background-100";
   }
 };
 
@@ -85,7 +85,7 @@ export function ClassDetailScreen() {
   };
 
   if (classQuery.isLoading || schoolQuery.isLoading) {
-    return <LoadingSpinner label="Carregando turma" />;
+    return <ClassDetailSkeleton />;
   }
 
   if (classQuery.isError || !schoolClass) {
@@ -123,13 +123,13 @@ export function ClassDetailScreen() {
                   <MaterialCommunityIcons
                     name="arrow-left"
                     size={22}
-                    color="rgb(15 23 42)"
+                    color="#F8FAFC"
                   />
                 </Pressable>
 
-                <Heading className="flex-1" size="md">
+                <Text bold className="flex-1 text-typography-950" size="lg">
                   Turma
-                </Heading>
+                </Text>
               </HStack>
             </Box>
 
@@ -143,7 +143,7 @@ export function ClassDetailScreen() {
                       <MaterialCommunityIcons
                         name={getShiftIcon(schoolClass.shift)}
                         size={38}
-                        color="rgb(59 30 138)"
+                        color="#F59E0B"
                       />
                     </Box>
 
@@ -154,7 +154,7 @@ export function ClassDetailScreen() {
                           <MaterialCommunityIcons
                             name="school-outline"
                             size={16}
-                            color="rgb(100 116 139)"
+                            color="#94A3B8"
                           />
                           <Text
                             className="flex-1 text-typography-600"
@@ -185,7 +185,7 @@ export function ClassDetailScreen() {
                       <MaterialCommunityIcons
                         name="calendar"
                         size={20}
-                        color="rgb(100 116 139)"
+                        color="#94A3B8"
                       />
                       <VStack className="flex-1">
                         <Text className="text-typography-500" size="xs">
@@ -201,7 +201,7 @@ export function ClassDetailScreen() {
                       <MaterialCommunityIcons
                         name="clock-outline"
                         size={20}
-                        color="rgb(100 116 139)"
+                        color="#94A3B8"
                       />
                       <VStack className="flex-1">
                         <Text className="text-typography-500" size="xs">
@@ -217,7 +217,7 @@ export function ClassDetailScreen() {
                       <MaterialCommunityIcons
                         name="map-marker-outline"
                         size={20}
-                        color="rgb(100 116 139)"
+                        color="#94A3B8"
                       />
                       <VStack className="flex-1">
                         <Text className="text-typography-500" size="xs">
@@ -233,7 +233,7 @@ export function ClassDetailScreen() {
                       <MaterialCommunityIcons
                         name="identifier"
                         size={20}
-                        color="rgb(100 116 139)"
+                        color="#94A3B8"
                       />
                       <VStack className="flex-1">
                         <Text className="text-typography-500" size="xs">

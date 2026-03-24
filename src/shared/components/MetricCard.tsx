@@ -60,7 +60,7 @@ export function MetricCard({
             {value}
           </Heading>
           {helper ? (
-            <Text className="text-typography-600" size="sm">
+            <Text className="text-typography-700" size="sm">
               {helper}
             </Text>
           ) : null}

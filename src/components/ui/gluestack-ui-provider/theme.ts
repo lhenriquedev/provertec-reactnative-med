@@ -19,52 +19,53 @@ const buildScale = (hexValues: readonly string[]): ColorScale => {
 
 /**
  * Brand Colors
- * Primary: #D9EA19 (lime green accent)
- * Background Dark: #121616 (deep dark background)
+ * Primary: #2563EB (clear action blue)
+ * Accent: #F59E0B (warm emphasis)
+ * Background Dark: #08111F (deep navy background)
  */
 const PRIMARY_DARK: readonly string[] = [
-  "#121204", // 0 - almost black with hint of lime
-  "#1a1a06", // 50
-  "#2d2f0a", // 100
-  "#4a4d10", // 200
-  "#6b7016", // 300
-  "#8f941c", // 400
-  "#b8c617", // 500 - closer to brand
-  "#D9EA19", // 600 - brand color (primary)
-  "#e0ed47", // 700
-  "#e7f175", // 800
-  "#eef5a3", // 900
-  "#f5f9d1", // 950
+  "#0b1630",
+  "#0f1d3f",
+  "#132856",
+  "#17336c",
+  "#1b3e83",
+  "#1e4a99",
+  "#1d4ed8",
+  "#2563eb",
+  "#3b82f6",
+  "#60a5fa",
+  "#93c5fd",
+  "#dbeafe",
 ] as const;
 
 const PRIMARY_LIGHT: readonly string[] = [
-  "#f5f9d1",
-  "#eef5a3",
-  "#e7f175",
-  "#e0ed47",
-  "#D9EA19",
-  "#b8c617",
-  "#8f941c",
-  "#6b7016",
-  "#4a4d10",
-  "#2d2f0a",
-  "#1a1a06",
-  "#121204",
+  "#eff6ff",
+  "#dbeafe",
+  "#bfdbfe",
+  "#93c5fd",
+  "#60a5fa",
+  "#3b82f6",
+  "#2563eb",
+  "#1d4ed8",
+  "#1e40af",
+  "#1e3a8a",
+  "#172554",
+  "#0f172a",
 ] as const;
 
 const SECONDARY_DARK: readonly string[] = [
-  "#121616", // 0 - base dark
-  "#1a1f1f", // 50
-  "#232929", // 100
-  "#2d3535", // 200
-  "#384242", // 300
-  "#43504f", // 400
-  "#4f5e5d", // 500
-  "#5c6d6c", // 600
-  "#6a7d7b", // 700
-  "#798e8c", // 800
-  "#89a09d", // 900
-  "#9ab2af", // 950
+  "#08111f",
+  "#0d1628",
+  "#111e31",
+  "#16253b",
+  "#1c2d46",
+  "#243854",
+  "#2e4666",
+  "#3b587c",
+  "#56719b",
+  "#748cb4",
+  "#a4b6d3",
+  "#d7e0f0",
 ] as const;
 
 const SECONDARY_LIGHT: readonly string[] = [
@@ -83,18 +84,18 @@ const SECONDARY_LIGHT: readonly string[] = [
 ] as const;
 
 const TERTIARY_DARK: readonly string[] = [
-  "#121616",
-  "#1a2020",
-  "#232b2b",
-  "#2d3636",
-  "#384242",
-  "#444f4f",
-  "#515d5d",
-  "#5f6c6b",
-  "#6e7b7a",
-  "#7e8c8a",
-  "#8f9d9b",
-  "#a1aeac",
+  "#1b0c02",
+  "#241003",
+  "#341608",
+  "#4a220b",
+  "#65300d",
+  "#7c3e10",
+  "#9a5b16",
+  "#c97a1a",
+  "#f59e0b",
+  "#fdba4d",
+  "#fcd34d",
+  "#fef3c7",
 ] as const;
 
 const TERTIARY_LIGHT: readonly string[] = [
@@ -233,18 +234,18 @@ const INFO_LIGHT: readonly string[] = [
 ] as const;
 
 const TYPOGRAPHY_DARK: readonly string[] = [
-  "#121616", // 0 - match background
-  "#1a1f1f", // 50
-  "#2d3535", // 100
-  "#43504f", // 200
-  "#5c6d6c", // 300
-  "#798e8c", // 400
-  "#9ab2af", // 500
-  "#b8ccc9", // 600
-  "#d4e5e2", // 700
-  "#e8f2f0", // 800
-  "#f4f8f7", // 900
-  "#f8fafc", // 950 - strong text
+  "#08111f",
+  "#0d1628",
+  "#16253b",
+  "#243854",
+  "#3b587c",
+  "#56719b",
+  "#748cb4",
+  "#a4b6d3",
+  "#c4d0e3",
+  "#dde5f0",
+  "#f5f7fb",
+  "#ffffff",
 ] as const;
 
 const TYPOGRAPHY_LIGHT: readonly string[] = [
@@ -263,18 +264,18 @@ const TYPOGRAPHY_LIGHT: readonly string[] = [
 ] as const;
 
 const OUTLINE_DARK: readonly string[] = [
-  "#121616", // 0
-  "#1a1f1f", // 50
-  "#232929", // 100
-  "#2d3535", // 200
-  "#384242", // 300
-  "#43504f", // 400
-  "#4f5e5d", // 500
-  "#5c6d6c", // 600
-  "#6a7d7b", // 700
-  "#798e8c", // 800
-  "#9ab2af", // 900
-  "#b8ccc9", // 950
+  "#08111f",
+  "#0d1628",
+  "#16253b",
+  "#1c2d46",
+  "#243854",
+  "#2e4666",
+  "#3b587c",
+  "#56719b",
+  "#748cb4",
+  "#94a3b8",
+  "#bcc7da",
+  "#e2e8f0",
 ] as const;
 
 const OUTLINE_LIGHT: readonly string[] = [
@@ -293,22 +294,22 @@ const OUTLINE_LIGHT: readonly string[] = [
 ] as const;
 
 const BACKGROUND_DARK: readonly string[] = [
-  "#121616", // 0 - base background
-  "#1a1f1f", // 50 - surface
-  "#232929", // 100
-  "#2d3535", // 200
-  "#384242", // 300
-  "#43504f", // 400
-  "#4f5e5d", // 500
-  "#5c6d6c", // 600
-  "#6a7d7b", // 700
-  "#798e8c", // 800
-  "#9ab2af", // 900
-  "#b8ccc9", // 950
+  "#08111f",
+  "#0d1628",
+  "#111e31",
+  "#16253b",
+  "#1c2d46",
+  "#243854",
+  "#2e4666",
+  "#3b587c",
+  "#56719b",
+  "#748cb4",
+  "#a4b6d3",
+  "#d7e0f0",
 ] as const;
 
 const BACKGROUND_LIGHT: readonly string[] = [
-  "#f6f6f8",
+  "#f8fafc",
   "#ffffff",
   "#f1f5f9",
   "#e2e8f0",
@@ -318,8 +319,8 @@ const BACKGROUND_LIGHT: readonly string[] = [
   "#475569",
   "#334155",
   "#1e293b",
-  "#161220",
-  "#0d061f",
+  "#0f172a",
+  "#020617",
 ] as const;
 
 /**
@@ -328,20 +329,20 @@ const BACKGROUND_LIGHT: readonly string[] = [
  */
 export const APP_THEME = {
   dark: {
-    background: "#121616",
-    border: "#2d3535",
-    primary: "#D9EA19",
-    surface: "#1a1f1f",
-    textMuted: "#798e8c",
-    textStrong: "#f8fafc",
+    background: "#08111F",
+    border: "#1C2D46",
+    primary: "#2563EB",
+    surface: "#0D1628",
+    textMuted: "#94A3B8",
+    textStrong: "#FFFFFF",
   },
   light: {
-    background: "#f6f6f8",
-    border: "#e2e8f0",
-    primary: "#b8c617",
+    background: "#F8FAFC",
+    border: "#CBD5E1",
+    primary: "#2563EB",
     surface: "#ffffff",
-    textMuted: "#64748b",
-    textStrong: "#121616",
+    textMuted: "#64748B",
+    textStrong: "#0F172A",
   },
 } as const;
 

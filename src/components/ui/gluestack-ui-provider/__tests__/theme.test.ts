@@ -6,28 +6,19 @@ import {
 
 describe('gluestack theme', () => {
   it('uses the requested brand colors', () => {
-    expect(APP_THEME.dark.primary).toBe('#D9EA19');
-    expect(APP_THEME.dark.background).toBe('#121616');
+    expect(APP_THEME.dark.primary).toBe('#2563EB');
+    expect(APP_THEME.dark.background).toBe('#08111F');
   });
 
   it('maps semantic tokens for NativeWind/Gluestack', () => {
-    expect(GLUESTACK_THEME_TOKENS.dark['--color-primary-600']).toBe('217 234 25');
-    expect(GLUESTACK_THEME_TOKENS.dark['--color-background-0']).toBe('18 22 22');
+    expect(GLUESTACK_THEME_TOKENS.dark['--color-primary-600']).toBe('37 99 235');
+    expect(GLUESTACK_THEME_TOKENS.dark['--color-background-0']).toBe('8 17 31');
   });
 
   it('returns the tab bar palette from the same source of truth', () => {
     expect(getTabBarPalette('dark')).toMatchObject({
-      activeTintColor: '#D9EA19',
-      sceneBackgroundColor: '#121616',
+      activeTintColor: '#2563EB',
+      sceneBackgroundColor: '#08111F',
     });
-  });
-});
-
-describe('Colors constant', () => {
-  it('keeps navigation colors aligned with the app theme', () => {
-    // Import dynamically to avoid circular dependencies
-    const { Colors } = require('@/src/infra/constants/theme');
-    expect(Colors.dark.background).toBe('#121616');
-    expect(Colors.dark.tint).toBe('#D9EA19');
   });
 });

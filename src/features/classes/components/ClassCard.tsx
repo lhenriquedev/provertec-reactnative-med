@@ -42,7 +42,7 @@ export function ClassCard({ schoolClass, onEdit, onDelete }: ClassCardProps) {
             <MaterialCommunityIcons
               name="account-group-outline"
               size={24}
-              color="rgb(100 116 139)"
+              color="#94A3B8"
             />
           </Box>
         </HStack>
@@ -55,7 +55,7 @@ export function ClassCard({ schoolClass, onEdit, onDelete }: ClassCardProps) {
             <MaterialCommunityIcons
               name="pencil-outline"
               size={18}
-              color="rgb(100 116 139)"
+              color="#C4D0E3"
             />
           </Pressable>
 
@@ -66,7 +66,7 @@ export function ClassCard({ schoolClass, onEdit, onDelete }: ClassCardProps) {
             <MaterialCommunityIcons
               name="trash-can-outline"
               size={18}
-              color="rgb(148 163 184)"
+              color="#FCA5A5"
             />
           </Pressable>
         </HStack>

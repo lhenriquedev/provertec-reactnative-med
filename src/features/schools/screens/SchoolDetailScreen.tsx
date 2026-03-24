@@ -18,13 +18,14 @@ import type {
 } from "@/src/features/classes/types/class.types";
 import { DeleteSchoolAlertDialog } from "@/src/features/schools/components/DeleteSchoolAlertDialog";
 import { EditSchoolActionsheet } from "@/src/features/schools/components/EditSchoolActionsheet";
+import { SchoolClassesPreviewSkeleton } from "@/src/features/schools/components/SchoolClassesPreviewSkeleton";
+import { SchoolDetailSkeleton } from "@/src/features/schools/components/SchoolDetailSkeleton";
 import {
   useSchoolDetails,
   useSchools,
 } from "@/src/features/schools/hooks/useSchools";
 import type { SchoolInput } from "@/src/features/schools/types/school.types";
 import { EmptyState } from "@/src/shared/components/EmptyState";
-import { LoadingSpinner } from "@/src/shared/components/LoadingSpinner";
 import { RetailBadge } from "@/src/shared/components/RetailBadge";
 
 import { getSchoolErrorMessage } from "@/src/features/schools/utils/getSchoolErrorMessage";
@@ -61,7 +62,7 @@ function SchoolClassPreviewRow({
           <MaterialCommunityIcons
             name={getShiftIcon(schoolClass.shift)}
             size={22}
-            color="rgb(59 30 138)"
+            color="#F59E0B"
           />
         </Box>
 
@@ -80,7 +81,7 @@ function SchoolClassPreviewRow({
         <MaterialCommunityIcons
           name="chevron-right"
           size={22}
-          color="rgb(148 163 184)"
+          color="#94A3B8"
         />
       </HStack>
     </Pressable>
@@ -126,7 +127,7 @@ export function SchoolDetailScreen() {
   };
 
   if (schoolQuery.isLoading) {
-    return <LoadingSpinner label="Carregando a escola" />;
+    return <SchoolDetailSkeleton />;
   }
 
   if (schoolQuery.isError || !school) {
@@ -164,7 +165,7 @@ export function SchoolDetailScreen() {
                   <MaterialCommunityIcons
                     name="arrow-left"
                     size={22}
-                    color="rgb(15 23 42)"
+                    color="#F8FAFC"
                   />
                 </Pressable>
 
@@ -182,7 +183,7 @@ export function SchoolDetailScreen() {
                       <MaterialCommunityIcons
                         name="school-outline"
                         size={38}
-                        color="rgb(59 30 138)"
+                        color="#F59E0B"
                       />
                     </Box>
 
@@ -193,7 +194,7 @@ export function SchoolDetailScreen() {
                           <MaterialCommunityIcons
                             name="map-marker-outline"
                             size={16}
-                            color="rgb(100 116 139)"
+                            color="#94A3B8"
                           />
                           <Text
                             className="flex-1 text-typography-600"
@@ -260,11 +261,7 @@ export function SchoolDetailScreen() {
                 </HStack>
 
                 {classesQuery.isLoading ? (
-                  <Box className="rounded-md border border-outline-200 bg-background-50 px-5 py-6">
-                    <Text className="text-typography-600" size="sm">
-                      Carregando as turmas desta unidade...
-                    </Text>
-                  </Box>
+                  <SchoolClassesPreviewSkeleton />
                 ) : null}
 
                 {classesQuery.isError ? (
@@ -320,7 +317,7 @@ export function SchoolDetailScreen() {
             <Pressable
               className="absolute bottom-4 right-5 size-14 items-center justify-center rounded-full bg-primary-500 active:opacity-90"
               style={{
-                boxShadow: "0px 12px 24px rgba(59, 30, 138, 0.28)",
+                boxShadow: "0px 12px 24px rgba(245, 158, 11, 0.24)",
               }}
               onPress={() => setIsCreateClassOpen(true)}
             >

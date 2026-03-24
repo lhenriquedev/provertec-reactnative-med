@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect, useMemo, useState } from 'react';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 import { Animated, Easing, Platform, View } from 'react-native';
 import { skeletonStyle, skeletonTextStyle } from './styles';
@@ -32,34 +32,53 @@ const Skeleton = forwardRef<
   },
   ref
 ) {
-  const pulseAnim = new Animated.Value(1);
+  const [pulseAnim] = useState(() => new Animated.Value(1));
   const customTimingFunction = Easing.bezier(0.4, 0, 0.6, 1);
   const fadeDuration = 0.6;
   const animationDuration = (fadeDuration * 10000) / Number(speed); // Convert seconds to milliseconds
 
-  const pulse = Animated.sequence([
-    Animated.timing(pulseAnim, {
-      toValue: 1, // Start with opacity 1
-      duration: animationDuration / 2, // Third of the animation duration
-      easing: customTimingFunction,
-      useNativeDriver: Platform.OS !== 'web',
-    }),
-    Animated.timing(pulseAnim, {
-      toValue: 0.75,
-      duration: animationDuration / 2, // Third of the animation duration
-      easing: customTimingFunction,
-      useNativeDriver: Platform.OS !== 'web',
-    }),
-    Animated.timing(pulseAnim, {
-      toValue: 1,
-      duration: animationDuration / 2, // Third of the animation duration
-      easing: customTimingFunction,
-      useNativeDriver: Platform.OS !== 'web',
-    }),
-  ]);
+  const pulse = useMemo(
+    () =>
+      Animated.sequence([
+        Animated.timing(pulseAnim, {
+          toValue: 1,
+          duration: animationDuration / 2,
+          easing: customTimingFunction,
+          useNativeDriver: Platform.OS !== 'web',
+        }),
+        Animated.timing(pulseAnim, {
+          toValue: 0.75,
+          duration: animationDuration / 2,
+          easing: customTimingFunction,
+          useNativeDriver: Platform.OS !== 'web',
+        }),
+        Animated.timing(pulseAnim, {
+          toValue: 1,
+          duration: animationDuration / 2,
+          easing: customTimingFunction,
+          useNativeDriver: Platform.OS !== 'web',
+        }),
+      ]),
+    [animationDuration, customTimingFunction, pulseAnim]
+  );
+
+  useEffect(() => {
+    if (isLoaded) {
+      pulse.stop();
+      pulseAnim.setValue(1);
+      return undefined;
+    }
+
+    const loop = Animated.loop(pulse);
+    loop.start();
+
+    return () => {
+      loop.stop();
+      pulse.stop();
+    };
+  }, [isLoaded, pulse, pulseAnim]);
 
   if (!isLoaded) {
-    Animated.loop(pulse).start();
     return (
       <Animated.View
         style={{ opacity: pulseAnim }}
@@ -71,11 +90,9 @@ const Skeleton = forwardRef<
         ref={ref}
       />
     );
-  } else {
-    Animated.loop(pulse).stop();
-
-    return children;
   }
+
+  return children;
 });
 
 const SkeletonText = forwardRef<

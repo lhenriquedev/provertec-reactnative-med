@@ -16,11 +16,11 @@ export function LoadingSpinner({
 }: LoadingSpinnerProps) {
   return (
     <Box className="flex-1 items-center justify-center bg-background-0 px-6">
-      <VStack className="items-center gap-3 rounded-md border border-outline-200 bg-background-50 px-6 py-8">
-        <ActivityIndicator size="large" />
+      <VStack className="items-center gap-3 rounded-2xl border border-outline-200 bg-background-50 px-6 py-8">
+        <ActivityIndicator size="large" color="#60A5FA" />
         <VStack className="items-center gap-1">
           <Heading size="md">{label}</Heading>
-          <Text className="text-center text-typography-600" size="sm">
+          <Text className="text-center text-typography-700" size="sm">
             {description}
           </Text>
         </VStack>

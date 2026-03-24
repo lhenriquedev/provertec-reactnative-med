@@ -27,7 +27,7 @@ export function EmptyState({
           <Heading className="text-center" size="md">
             {title}
           </Heading>
-          <Text className="text-center text-typography-600" size="sm">
+          <Text className="text-center text-typography-700" size="sm">
             {description}
           </Text>
         </VStack>

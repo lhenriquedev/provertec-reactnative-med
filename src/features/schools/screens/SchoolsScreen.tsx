@@ -12,15 +12,14 @@ import { CreateSchoolActionsheet } from "@/src/features/schools/components/Creat
 import { DeleteSchoolAlertDialog } from "@/src/features/schools/components/DeleteSchoolAlertDialog";
 import { EditSchoolActionsheet } from "@/src/features/schools/components/EditSchoolActionsheet";
 import { SchoolList } from "@/src/features/schools/components/SchoolList";
+import { SchoolsScreenSkeleton } from "@/src/features/schools/components/SchoolsScreenSkeleton";
 import { useSchools } from "@/src/features/schools/hooks/useSchools";
 import type {
   School,
   SchoolInput,
 } from "@/src/features/schools/types/school.types";
 import { EmptyState } from "@/src/shared/components/EmptyState";
-import { LoadingSpinner } from "@/src/shared/components/LoadingSpinner";
 
-import { Heading } from "@/src/components/ui/heading";
 import { getSchoolErrorMessage } from "@/src/features/schools/utils/getSchoolErrorMessage";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useSchoolsUIStore } from "@/src/stores/schools-ui";
@@ -72,7 +71,7 @@ function SchoolsContent({
               <MaterialCommunityIcons
                 name="school-outline"
                 size={34}
-                color="rgb(148 163 184)"
+                color="#94A3B8"
               />
             </Box>
 
@@ -187,7 +186,7 @@ export function SchoolsScreen() {
   };
 
   if (schoolsQuery.isLoading) {
-    return <LoadingSpinner label="Carregando escolas" />;
+    return <SchoolsScreenSkeleton />;
   }
 
   return (
@@ -195,9 +194,9 @@ export function SchoolsScreen() {
       <Box className="flex-1 bg-background-0">
         <Box className="border-b border-outline-300 bg-background-0 px-5 py-4">
           <HStack className="items-center gap-3">
-            <Heading className="flex-1" size="md">
+            <Text bold className="flex-1 text-typography-950" size="lg">
               Escolas
-            </Heading>
+            </Text>
           </HStack>
         </Box>
 
@@ -206,14 +205,14 @@ export function SchoolsScreen() {
             <MaterialCommunityIcons
               name="magnify"
               size={20}
-              color="rgb(148 163 184)"
+              color="#94A3B8"
             />
             <TextInput
               value={searchTerm}
               onChangeText={setSearchTerm}
               placeholder="Buscar por nome ou endereço..."
-              placeholderTextColor="rgb(148 163 184)"
-              className="flex-1 px-2 text-sm text-typography-900"
+              placeholderTextColor="#94A3B8"
+              className="flex-1 px-2 text-sm text-typography-950"
               autoCorrect={false}
               autoCapitalize="none"
             />
@@ -245,10 +244,7 @@ export function SchoolsScreen() {
       <Pressable
         className="absolute bottom-4 right-6 size-14 items-center justify-center rounded-full bg-tertiary-700"
         style={{
-          elevation: 8,
-          shadowColor: "#1d0d46",
-          shadowOpacity: 0.25,
-          shadowRadius: 12,
+          boxShadow: "0px 12px 24px rgba(245, 158, 11, 0.24)",
         }}
         onPress={() => setIsCreateOpen(true)}
       >

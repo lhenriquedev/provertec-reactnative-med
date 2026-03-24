@@ -43,7 +43,7 @@ export function SchoolCard({
                 <MaterialCommunityIcons
                   name="map-marker-outline"
                   size={16}
-                  color="rgb(100 116 139)"
+                  color="#94A3B8"
                 />
                 <Text
                   className="flex-1 text-typography-600"
@@ -60,7 +60,7 @@ export function SchoolCard({
             <MaterialCommunityIcons
               name="school-outline"
               size={30}
-              color="rgb(100 116 139)"
+              color="#94A3B8"
             />
           </Box>
         </HStack>
@@ -80,7 +80,7 @@ export function SchoolCard({
             <MaterialCommunityIcons
               name="pencil-outline"
               size={18}
-              color="rgb(100 116 139)"
+              color="#C4D0E3"
             />
           </Pressable>
 
@@ -91,7 +91,7 @@ export function SchoolCard({
             <MaterialCommunityIcons
               name="trash-can-outline"
               size={18}
-              color="rgb(148 163 184)"
+              color="#FCA5A5"
             />
           </Pressable>
         </HStack>

@@ -13,6 +13,7 @@ import { CreateClassActionsheet } from "@/src/features/classes/components/Create
 import { DeleteClassAlertDialog } from "@/src/features/classes/components/DeleteClassAlertDialog";
 import { EditClassActionsheet } from "@/src/features/classes/components/EditClassActionsheet";
 import { ClassList } from "@/src/features/classes/components/ClassList";
+import { SchoolClassesScreenSkeleton } from "@/src/features/classes/components/SchoolClassesScreenSkeleton";
 import { useClasses } from "@/src/features/classes/hooks/useClasses";
 import type {
   SchoolClass,
@@ -21,7 +22,6 @@ import type {
 } from "@/src/features/classes/types/class.types";
 import { useSchoolDetails } from "@/src/features/schools/hooks/useSchools";
 import { EmptyState } from "@/src/shared/components/EmptyState";
-import { LoadingSpinner } from "@/src/shared/components/LoadingSpinner";
 
 import { Heading } from "@/src/components/ui/heading";
 import { getClassErrorMessage } from "@/src/features/classes/utils/getClassErrorMessage";
@@ -75,7 +75,7 @@ function ClassesContent({
               <MaterialCommunityIcons
                 name="school-outline"
                 size={34}
-                color="rgb(148 163 184)"
+                color="#94A3B8"
               />
             </Box>
 
@@ -189,7 +189,7 @@ export function SchoolClassesScreen() {
   };
 
   if (schoolQuery.isLoading || classesQuery.isLoading) {
-    return <LoadingSpinner label="Carregando turmas" />;
+    return <SchoolClassesScreenSkeleton />;
   }
 
   const school = schoolQuery.data;
@@ -206,7 +206,7 @@ export function SchoolClassesScreen() {
               <MaterialCommunityIcons
                 name="arrow-left"
                 size={22}
-                color="rgb(15 23 42)"
+                color="#F8FAFC"
               />
             </Pressable>
 
@@ -222,14 +222,14 @@ export function SchoolClassesScreen() {
               <MaterialCommunityIcons
                 name="magnify"
                 size={20}
-                color="rgb(148 163 184)"
+                color="#94A3B8"
               />
               <TextInput
                 value={searchTerm}
                 onChangeText={setSearchTerm}
                 placeholder="Buscar por nome da turma..."
-                placeholderTextColor="rgb(148 163 184)"
-                className="flex-1 px-2 text-sm text-typography-900"
+                placeholderTextColor="#94A3B8"
+                className="flex-1 px-2 text-sm text-typography-950"
                 autoCorrect={false}
                 autoCapitalize="none"
               />
@@ -288,10 +288,7 @@ export function SchoolClassesScreen() {
       <Pressable
         className="absolute bottom-4 right-6 size-14 items-center justify-center rounded-full bg-tertiary-700"
         style={{
-          elevation: 8,
-          shadowColor: "#1d0d46",
-          shadowOpacity: 0.25,
-          shadowRadius: 12,
+          boxShadow: "0px 12px 24px rgba(245, 158, 11, 0.24)",
         }}
         onPress={() => setIsCreateOpen(true)}
       >
